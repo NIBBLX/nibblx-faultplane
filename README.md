@@ -26,12 +26,12 @@
   </picture>
 </p>
 
-<h1 align="center">NIBBLX FaultPlane Enterprise v4.1.0</h1>
+<h1 align="center">NIBBLX FaultPlane Enterprise v4.2.0</h1>
 <p align="center"><strong>Sovereign Multi-Tier Memory Fabric — Zero External Crate Dependencies</strong></p>
 
 <p align="center">
   <a href="https://github.com/NIBBLX/nibblx-faultplane/actions/workflows/ci.yml"><img src="https://github.com/NIBBLX/nibblx-faultplane/actions/workflows/ci.yml/badge.svg" alt="NIBBLX FaultPlane CI"></a>
-  <a href="https://github.com/NIBBLX/nibblx-faultplane/releases/tag/v4.1.0"><img src="https://img.shields.io/badge/release-v4.1.0-0ea5e9" alt="Release v4.1.0"></a>
+  <a href="https://github.com/NIBBLX/nibblx-faultplane/releases/tag/v4.2.0"><img src="https://img.shields.io/badge/release-v4.2.0-0ea5e9" alt="Release v4.2.0"></a>
   <img src="https://img.shields.io/badge/external%20crates-0-10b981" alt="Zero External Crates">
 </p>
 
@@ -61,6 +61,7 @@ Pure C eBPF (`struct_ops`) + C++20 (`engine-io`) + `std`-only Rust (`faultplaned
 | **L1 ZPool Fault Latency** | `0.53 µs` p50 / `0.88 µs` p99 (**36.02x** faster than L2 SIV-NVMe-only `19.09 µs` p50 / `90.82 µs` p99) |
 | **REAP Batch Prefetch (128 pages)** | `382.51 µs` (`~2.99 µs`/page) |
 | **16 MiB Snapshot Drain** | `36.32 ms` (`438.81x` ratio, `2,048` zero-pages skipped, `2,431` same-tenant dedup hits, `132` cross-tenant blocks) |
+| **Live QEMU Reclaim (`verify_qemu_live.sh`)** | `101.31 MiB` -> `37.44 MiB` `VmRSS` (**`63.87 MiB` reclaimed**, `0.41 ms` REAP restore, `0` corrupt bytes, QMP `RUNNING`) |
 | **Daemon Footprint (`systemd`)** | `5.5 MB` RSS (`5.8 MB` peak) |
 
 ## Quickstart
@@ -94,6 +95,7 @@ bash deploy/verify_e2e.sh
 | `engine-io/` | C++20 3-Tier memory engine, NIBBLX-512 SIV AEAD, 0xNB-KV SwissTable, ZPool, C FFI |
 | `faultplaned/` | Zero-dependency Rust control plane daemon, HA API, BlackBox audit log, Fleet Console |
 | `bench-harness/` | Head-to-head L1 ZPool vs L2 SIV-NVMe, REAP prefetch, and tenant dedup benchmark |
+| `qemu-bridge/` | Zero-dependency C++20 live QEMU hypervisor QMP + shared-RAM reclaim bridge (`faultplane-qemu`) |
 | `deploy/` | `install.sh`, `verify_e2e.sh`, `systemd` unit, TLS 1.3 `nginx` mTLS config, Prometheus & Grafana |
 | `assets/` | Transparent Light/Dark theme README brand artwork (`CLICK · DROP · DONE`) |
 

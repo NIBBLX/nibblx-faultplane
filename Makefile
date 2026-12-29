@@ -1,4 +1,4 @@
-.PHONY: all build test test-sanitizers bench clean
+.PHONY: all build test test-sanitizers bench qemu-live clean
 
 all: build test
 
@@ -6,6 +6,7 @@ build:
 	$(MAKE) -C ebpf-progs syntax-check
 	$(MAKE) -C engine-io lib
 	$(MAKE) -C bench-harness all
+	$(MAKE) -C qemu-bridge all
 	cd faultplaned && cargo build --release
 
 test: build
@@ -20,8 +21,12 @@ test-sanitizers:
 bench: build
 	$(MAKE) -C bench-harness run
 
+qemu-live: build
+	bash ./deploy/verify_qemu_live.sh
+
 clean:
 	$(MAKE) -C ebpf-progs clean
 	$(MAKE) -C engine-io clean
 	$(MAKE) -C bench-harness clean
+	$(MAKE) -C qemu-bridge clean
 	cd faultplaned && cargo clean
