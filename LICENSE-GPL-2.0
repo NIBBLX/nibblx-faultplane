@@ -7,4 +7,10 @@ This license applies strictly to:
 
 Per Linux Kernel BPF licensing rules (https://docs.kernel.org/bpf/bpf_licensing.html),
 all struct_ops and kfunc-calling eBPF programs declare SEC("license") = "GPL".
-Separate userspace processes in engine-io/ and faultplaned/ are governed by LICENSE-COMMERCIAL.md.
+
+Separate userspace processes communicate with the kernel exclusively over standard
+Linux syscalls (bpf(), pread/pwrite, mmap) and BPF maps/ring buffers:
+  - Core userspace engine & runtime (engine-io/, bench-harness/, deploy/, core faultplaned):
+    Apache License 2.0 (see LICENSE-APACHE-2.0).
+  - Enterprise Control Plane modules:
+    NIBBLX Commercial License (see LICENSE-COMMERCIAL.md and NOTICE).

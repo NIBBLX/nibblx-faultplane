@@ -1,4 +1,4 @@
-NIBBLX FaultPlane Enterprise v2.2.0 — Open-Core Licensing & Trademark Notice
+NIBBLX FaultPlane Enterprise v4.1.0 — Open-Core Licensing & Trademark Notice
 Copyright 2026 NIBBLX. OWN EVERY BIT.
 
 Component License Boundaries:
@@ -6,7 +6,7 @@ Component License Boundaries:
    Licensed strictly under GNU General Public License v2.0 (LICENSE-GPL-2.0),
    as required by the Linux kernel bpf_struct_ops and kfunc verifier policy.
 
-2. engine-io/, bench-harness/, and core faultplaned CLI/FFI runtime:
+2. engine-io/, bench-harness/, deploy/, and core faultplaned CLI/FFI runtime:
    Licensed under the Apache License, Version 2.0 (LICENSE-APACHE-2.0).
 
 3. Enterprise Control Plane Modules (faultplaned/src/dashboard.rs,
