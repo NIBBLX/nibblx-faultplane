@@ -1,0 +1,19 @@
+NIBBLX FaultPlane Enterprise v2.2.0 — Open-Core Licensing & Trademark Notice
+Copyright 2026 NIBBLX. OWN EVERY BIT.
+
+Component License Boundaries:
+1. ebpf-progs/ (Linux kernel eBPF struct_ops & UAPI headers):
+   Licensed strictly under GNU General Public License v2.0 (LICENSE-GPL-2.0),
+   as required by the Linux kernel bpf_struct_ops and kfunc verifier policy.
+
+2. engine-io/, bench-harness/, and core faultplaned CLI/FFI runtime:
+   Licensed under the Apache License, Version 2.0 (LICENSE-APACHE-2.0).
+
+3. Enterprise Control Plane Modules (faultplaned/src/dashboard.rs,
+   faultplaned/src/fleet.rs, faultplaned/assets/*, multi-node REST control plane,
+   NDJSON audit exports, and managed SLA support):
+   Licensed under the NIBBLX FaultPlane Commercial License (LICENSE-COMMERCIAL.md).
+
+Trademarks:
+"NIBBLX", "OWN EVERY BIT.", "FaultPlane", and all associated logos/icons are
+trademarks of NIBBLX and are not granted under Apache 2.0 or GPL-2.0.

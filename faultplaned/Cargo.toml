@@ -1,0 +1,11 @@
+[package]
+name = "faultplaned"
+version = "4.1.0"
+edition = "2021"
+description = "NIBBLX FaultPlane Enterprise v4.1.0 — Complete Sovereign Multi-Tier Memory Fabric (L1 ZPool + Tenant-Isolated Dedup + REAP Prefetch + SIV Manifest + HA Failover + Signed CLI Heartbeat)"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,63 @@
+groups:
+  - name: nibblx_faultplane_enterprise_v4
+    interval: 15s
+    rules:
+      - alert: FaultPlaneColdTierTamperDetected
+        expr: increase(faultplane_crypto_auth_failures_total[5m]) > 0
+        for: 0m
+        labels:
+          severity: critical
+          product: nibblx-faultplane
+        annotations:
+          summary: "NIBBLX-512 SIV cold-tier tamper detected on {{ $labels.instance }}"
+          description: "{{ $value }} cold-tier page authentication failure(s) rejected with -EKEYREJECTED in the last 5m."
+
+      - alert: FaultPlaneBlackBoxAuditChainBroken
+        expr: faultplane_blackbox_chain_verified == 0
+        for: 0m
+        labels:
+          severity: critical
+          product: nibblx-faultplane
+        annotations:
+          summary: "NIBBLX BlackBox hash-chained audit log integrity check FAILED"
+          description: "Audit log verification returned 0 on {{ $labels.instance }}. Rotate keys and export /api/v1/audit/export immediately."
+
+      - alert: FaultPlaneFleetReplayDetected
+        expr: increase(faultplane_fleet_replays_blocked_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+          product: nibblx-faultplane
+        annotations:
+          summary: "1024-bit Anti-Replay window blocked replayed fleet heartbeats"
+          description: "{{ $value }} replayed fleet heartbeat(s) blocked on {{ $labels.instance }} in the last 5m."
+
+      - alert: FaultPlaneHighMemoryPSI
+        expr: faultplane_psi_memory_full_avg10 > 10
+        for: 2m
+        labels:
+          severity: critical
+          product: nibblx-faultplane
+        annotations:
+          summary: "Host cgroup v2 PSI memory full stall above 10% on {{ $labels.instance }}"
+          description: "PSI memory full avg10 is {{ $value }}%. Policy Autopilot has throttled eviction aggressiveness."
+
+      - alert: FaultPlaneBackpressureActive
+        expr: faultplane_fallback_active == 1
+        for: 5m
+        labels:
+          severity: warning
+          product: nibblx-faultplane
+        annotations:
+          summary: "FaultPlane fallback or ring backpressure active on {{ $labels.instance }}"
+          description: "Engine has remained in userfaultfd fallback or >=80% ring occupancy for 5m."
+
+      - alert: FaultPlaneHighL2NvmeSpillRate
+        expr: rate(faultplane_l2_nvme_spills_total[5m]) > 500
+        for: 5m
+        labels:
+          severity: warning
+          product: nibblx-faultplane
+        annotations:
+          summary: "High L1 ZPool -> L2 NVMe spill rate on {{ $labels.instance }}"
+          description: "L1 Compressed-RAM ZPool is spilling {{ $value }} pages/sec to L2 NVMe. Consider increasing zpool_capacity_pages."

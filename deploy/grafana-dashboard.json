@@ -1,0 +1,73 @@
+{
+  "title": "NIBBLX FaultPlane Enterprise v4.1.0 — Sovereign Multi-Tier Memory Fabric",
+  "uid": "nibblx-faultplane-v4",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "timezone": "browser",
+  "tags": ["nibblx", "faultplane", "memory-tiering", "ebpf", "zpool"],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Net DRAM Saved (Bytes)",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "faultplane_dram_saved_bytes", "legendFormat": "DRAM Saved" }],
+      "fieldConfig": { "defaults": { "unit": "bytes" } }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "L1 ZPool Sub-5us Hits",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "faultplane_zpool_hits_total", "legendFormat": "L1 ZPool Hits" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Cross-Tenant Isolation Blocks",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "faultplane_tenant_isolation_blocks_total", "legendFormat": "Isolated" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "BlackBox Audit Integrity",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "targets": [{ "expr": "faultplane_blackbox_chain_verified", "legendFormat": "Verified (1=OK)" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Multi-Tier Flow: L1 ZPool Hits vs L2 NVMe Spills vs REAP Prefetch",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "rate(faultplane_zpool_hits_total[1m])", "legendFormat": "L1 ZPool Hits/s" },
+        { "expr": "rate(faultplane_l2_nvme_spills_total[1m])", "legendFormat": "L2 NVMe Spills/s" },
+        { "expr": "rate(faultplane_reap_prefetched_pages_total[1m])", "legendFormat": "REAP Prefetched/s" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Deduplication & Compression Efficiency",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "faultplane_compression_ratio", "legendFormat": "Compression Ratio (x)" },
+        { "expr": "faultplane_dedup_bytes_saved_total", "legendFormat": "Dedup Bytes Saved" },
+        { "expr": "faultplane_zpool_bytes_used", "legendFormat": "L1 ZPool RAM Used" }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Host Memory PSI Full (avg10 %) & Security Counters",
+      "gridPos": { "x": 0, "y": 12, "w": 24, "h": 7 },
+      "targets": [
+        { "expr": "faultplane_psi_memory_full_avg10", "legendFormat": "PSI Full avg10 %" },
+        { "expr": "faultplane_crypto_auth_failures_total", "legendFormat": "SIV Tamper Failures" },
+        { "expr": "faultplane_fleet_replays_blocked_total", "legendFormat": "Anti-Replay Blocks" }
+      ]
+    }
+  ]
+}

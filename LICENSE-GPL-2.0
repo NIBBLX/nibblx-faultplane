@@ -1,0 +1,10 @@
+GNU GENERAL PUBLIC LICENSE
+Version 2, June 1991
+
+This license applies strictly to:
+  - ebpf-progs/ (Linux kernel eBPF struct_ops programs & UAPI headers)
+  - Any Linux kernel mm/ or kernel/bpf/ patches distributed alongside this repository
+
+Per Linux Kernel BPF licensing rules (https://docs.kernel.org/bpf/bpf_licensing.html),
+all struct_ops and kfunc-calling eBPF programs declare SEC("license") = "GPL".
+Separate userspace processes in engine-io/ and faultplaned/ are governed by LICENSE-COMMERCIAL.md.
