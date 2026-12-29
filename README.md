@@ -20,9 +20,9 @@
   </picture>
   &nbsp;&nbsp;&nbsp;&nbsp;
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/done-dark.png?v=2">
-    <source media="(prefers-color-scheme: light)" srcset="assets/done-light.png?v=2">
-    <img alt="DONE" src="assets/done-light.png?v=2" height="135">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/done-fox-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/done-fox-light.png">
+    <img alt="DONE" src="assets/done-fox-light.png" height="135">
   </picture>
 </p>
 
